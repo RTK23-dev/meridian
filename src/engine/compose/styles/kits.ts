@@ -61,4 +61,17 @@ export const CODED_STYLE_KITS: Readonly<Record<CodedStyle, StyleKit>> = {
     musicGenres: ["downtempo groove"],
     outroMs: 850,
   },
+  case_file: {
+    ...base,
+    styleKitId: "sk_case_file_collage",
+    pageId: "style_case_file_collage",
+    palette: { primary: "#9AA0A8", secondary: "#ECD628", accent: "#B2181E", text: "#18181C", background: "#A4AAB2" },
+    fonts: { display: "Playfair Display", body: "Special Elite", captions: "Special Elite" },
+    captionStyle: { component: "captions.minimal", highlight: "#ECD628", weight: 400, case: "sentence" },
+    motionIntensity: 2,
+    preferredTypes: ["coded_graphics", "kinetic_type"],
+    bannedTypes: ["ugc_presenter", "stock_footage", "react_clip", "product_hero"],
+    musicGenres: ["dark ambient"],
+    outroMs: 1600,
+  },
 };

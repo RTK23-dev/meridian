@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { styleKitSchema } from "../../contracts/index.ts";
 import { CODED_STYLE_KITS } from "./kits.ts";
 import { CODED_STYLES, codedStyleSpecSchema, MAX_STACK_TOKENS, specProblems, STYLE_MODULES } from "./specs.ts";
@@ -74,4 +75,40 @@ test("text that would not fit its place, a route too long and a length off the p
   assert.match(specProblems({ ...iso, stages: [...iso.stages, ...iso.stages] }).join(" "), /stages/);
   assert.match(specProblems({ ...iso, durationMs: 60000 }).join(" "), /durationMs/);
   assert.match(specProblems({ ...iso, stages: [{ ...iso.stages[0], icon: "rocket" }, iso.stages[1]] }).join(" "), /icon/);
+});
+
+const caseFile = JSON.parse(readFileSync(join(here, "examples", "case-file.mary-celeste.json"), "utf8"));
+
+test("a case file ends on exactly one evidence board, and its figures are cut from letters and digits only", () => {
+  assert.deepEqual(specProblems(caseFile), []);
+  const board = caseFile.scenes[caseFile.scenes.length - 1];
+  assert.match(specProblems({ ...caseFile, scenes: [board, ...caseFile.scenes.slice(0, -1)] }).join(" "), /ends on its evidence board/);
+  assert.match(specProblems({ ...caseFile, scenes: [...caseFile.scenes, board] }).join(" "), /ends on its evidence board|scenes/);
+  assert.match(specProblems({ ...caseFile, scenes: [{ ...caseFile.scenes[0], year: "<b>72</b>" }, ...caseFile.scenes.slice(1)] }).join(" "), /year/);
+  assert.match(specProblems({ ...caseFile, scenes: [{ ...caseFile.scenes[0], prop: "rocket" }, ...caseFile.scenes.slice(1)] }).join(" "), /prop/);
+  assert.match(specProblems({ ...caseFile, scenes: [...caseFile.scenes.slice(0, -1), { ...board, items: board.items.slice(0, 2) }] }).join(" "), /items/);
+});
+
+test("a case file gives every scene its time and reads at a calm pace", () => {
+  assert.match(specProblems({ ...caseFile, durationMs: 15000 }).join(" "), /too short for its scenes/);
+  const wordy = caseFile.scenes.map((scene: { caption: string }) => ({ ...scene, caption: "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty" }));
+  assert.match(specProblems({ ...caseFile, scenes: wordy, durationMs: 26000 }).join(" "), /calm 3 words a second/);
+});
+
+test("the case file's sound cues follow its picture: sorted, inside the video, the stamp and the drum on the board, a whoosh or slide on every cut", () => {
+  // The module is plain browser JavaScript; its cues need no canvas, so it runs here in a bare context.
+  const context: Record<string, unknown> = {};
+  context.globalThis = context;
+  vm.createContext(context);
+  for (const file of ["common.js", STYLE_MODULES.case_file]) vm.runInContext(readFileSync(join(here, file), "utf8"), context);
+  const style = (context.MeridianStyles as Record<string, { cues: (spec: unknown) => { at: number; kind: string }[]; bed: string }>).case_file!;
+  assert.equal(style.bed, "noir");
+  const cues = style.cues(caseFile);
+  const seconds = caseFile.durationMs / 1000;
+  assert.ok(cues.every((cue, i) => cue.at >= 0 && cue.at < seconds && (i === 0 || cues[i - 1]!.at <= cue.at)));
+  const stamp = cues.find((cue) => cue.kind === "stamp");
+  assert.ok(stamp && stamp.at > seconds * 0.8 && stamp.at < seconds - 0.8, "the stamp lands near the end, with a hold after it");
+  assert.ok(cues.some((cue) => cue.kind === "drum"));
+  assert.equal(cues.filter((cue) => cue.kind === "whoosh" || cue.kind === "slide").length >= caseFile.scenes.length - 1, true);
+  assert.ok(cues.some((cue) => cue.kind === "thunder"), "the storm crossing has its thunder");
 });

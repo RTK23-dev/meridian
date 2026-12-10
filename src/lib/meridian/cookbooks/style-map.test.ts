@@ -53,7 +53,7 @@ test("a style filter returns the cookbooks of that style, and none of another", 
     ["ck_3d_data_explainer", "ck_isometric_explainer", "ck_line_diagram", "ck_pixel_explainer", "ck_factory_strict_quality"],
   );
   assert.deepEqual(cookbooksForStyle("ugc_style", cookbooks).map((cookbook) => cookbook.cookbookId), ["ck_ugc_product", "ck_factory_viral_ugc"]);
-  assert.deepEqual(cookbooksForStyle("cinematic_story", cookbooks).map((cookbook) => cookbook.cookbookId), ["ck_paper_cut_story"]);
+  assert.deepEqual(cookbooksForStyle("cinematic_story", cookbooks).map((cookbook) => cookbook.cookbookId), ["ck_paper_cut_story", "ck_case_file_story"]);
   assert.deepEqual(cookbooksForStyle("fast_cut_short", cookbooks), [], "a gap offers nothing, and the Batch says so");
 });
 
