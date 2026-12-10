@@ -59,6 +59,7 @@ export const COOKBOOK_STYLE: Readonly<Record<string, BriefStyleId>> = {
   ck_pixel_explainer: "explainer",
   ck_paper_cut_story: "cinematic_story",
   ck_stacked_data_chart: "motion_graphics",
+  ck_case_file_story: "cinematic_story",
 };
 
 export type StyleCookbook = { cookbookId: string; family: CookbookFamily };

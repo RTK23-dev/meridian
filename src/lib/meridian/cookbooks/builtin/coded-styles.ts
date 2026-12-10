@@ -1,5 +1,5 @@
-// Five built-in cookbooks for code-drawn styles (owner request 2026-11-09: the best five of the Applied AI "Claude animation styles" list,
-// mapped to Meridian). Each makes a vertical 1080 x 1920 short in agent mode: the script and a scene spec are written, the style is drawn in
+// Six built-in cookbooks for code-drawn styles (owner request 2026-11-09: the best five of the Applied AI "Claude animation styles" list,
+// mapped to Meridian; the case file added on request 2026-12-10). Each makes a vertical 1080 x 1920 short in agent mode: the script and a scene spec are written, the style is drawn in
 // code on this machine and the sound is synthesised, so no paid provider is called. A chat on the connector can follow the same cookbook
 // and write the video as a HyperFrames composition.
 //
@@ -8,8 +8,9 @@
 // - Line-art diagram: a diagram that builds step by step in thin lines with one warm accent (science and how-it-works).
 // - Stacked data chart: stacks of coins, cash or blocks that build a bar chart, one token per unit (data and finance reveals).
 // - 8-bit explainer: the pixel crew's directed science short (presets/pixel-explainer.ts, the pixel-explainer skill).
+// - Case file story: a true story as a print collage on a paper wall, ending on an evidence board (true crime, mysteries, history).
 //
-// The four new looks were designed from a written description of each style, not copied from anyone's footage: every shape, colour, move
+// The four new looks and the case file were designed from a written description of each style, not copied from anyone's footage: every shape, colour, move
 // and sound is drawn or synthesised by Meridian (CLAUDE.md rule 6). Their checks are Meridian's own targets (the length chosen, -14 LUFS,
 // a frame loop), not a reference's measures. The 8-bit explainer's checks are its study's measured values.
 
@@ -313,6 +314,50 @@ export const stackedDataChartCookbook = codedCookbook({
   checks: [{ measure: "durationMs", target: 16000, tolerance: 200 }, LOUDNESS, LOOP],
 });
 
+export const caseFileStoryCookbook = codedCookbook({
+  id: "ck_case_file_story",
+  label: "Case file story",
+  summary:
+    "A true story told as a print collage on a paper wall: halftone cut-outs that slap down, ransom-note figures, dates under a highlighter, red marker and string, ending on an evidence board and a stamp. For true crime, mysteries and history. Free in agent mode.",
+  family: "story",
+  styleKitId: CODED_STYLE_KITS.case_file.styleKitId,
+  look: { preset: "mono", strength: 0.12 },
+  beatsLabel: "Scenes (one per line)",
+  beats: { min: 3, max: 7, default: 5 },
+  lengths: [24, 32, 40],
+  defaultLength: 32,
+  structure: [
+    { role: "hook", fromMs: 0, toMs: 5300 },
+    { role: "setup", fromMs: 5300, toMs: 17400 },
+    { role: "twist", fromMs: 17400, toMs: 23500 },
+    { role: "payoff", fromMs: 23500, toMs: 32000 },
+  ],
+  cutRule:
+    "One scene per line, cut on the line. Each change takes 16 frames with real motion blur, never the same twice in a row: a travel along the wall, a new sheet sliding over, or a push into a point. The camera never stops.",
+  instructions: [
+    {
+      role: "script",
+      text: "Research first. Every date, number, name and place on screen comes from a source you can name. Never invent a quote, a figure or a detail; where sources disagree (a date, a count), leave it out or say so.",
+    },
+    {
+      role: "script",
+      text: "Write 3 to 7 lines of at most 90 characters, one per scene, at a calm 2.6 to 2.9 words a second: open on a date and a place, give the stakes in one number, the journey or the turn, the find, and end on the open question.",
+    },
+    {
+      role: "plan",
+      text: "Fill the case-file spec: the case's title, then one scene per line: date (date, year, prop, place), object (prop, word, tag), number (lead, figure, prop, count, tag, loss), journey (vehicle, from, to, mood), and the evidence board last (3 to 5 items with the subject first, figure, figureTag, stamp). Props: ship, boat, plane, car, train, barrel, crate, cash, letter, briefcase, key, map, person, house, clock, anchor, phone, lighthouse.",
+    },
+    {
+      role: "visual",
+      text: "A cool grey paper wall (navy-slate at night or in a storm, brightest on the board). Every object is a black-and-white halftone cut-out with a white scissor edge and a soft shadow that slaps down and boils. Figures land as ransom-note letters, dates type in serif under a yellow highlighter, and red felt marker and string are the only accent. A FIG card names each scene; paper fibre and a vignette finish every frame.",
+    },
+    { role: "visual", text: "A real person is drawn as a generic figure with a typed tag, never as themself. No real mastheads, logos or photographs." },
+  ],
+  renderer: RENDER,
+  // The case ends on its stamp rather than looping, so it has no loop check.
+  checks: [{ measure: "durationMs", target: 32000, tolerance: 300 }, LOUDNESS],
+});
+
 /** The 8-bit explainer as a cookbook: the pixel crew's directed science short, with its study's measured checks. */
 const pixelMeasured = pixelExplainer.grammar.measured as {
   durationMs: { median: number };
@@ -355,5 +400,6 @@ export const CODED_STYLE_COOKBOOKS: readonly Cookbook[] = [
   paperCutStoryCookbook,
   lineDiagramCookbook,
   stackedDataChartCookbook,
+  caseFileStoryCookbook,
   pixelExplainerCookbook,
 ];

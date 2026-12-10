@@ -43,7 +43,7 @@ checks that the video was saved; a clean exit without one is recorded as a failu
    it costs and that the Billing page limit applies.
 2. **`meridian_start`, then ask the person the Q&A in one message** (the video's job, the topic, where it runs and how long, the style, how
    involved they want to be). Use their words. For the style, choose among the **free** coded styles: isometric explainer, paper cut story,
-   line diagram, stacked data chart, pixel explainer. Do not offer a style that needs a paid provider in this skill.
+   line diagram, stacked data chart, case file story, pixel explainer. Do not offer a style that needs a paid provider in this skill.
 3. **`meridian_project_create`** with the answers. Follow every "next step" each tool answer ends with. Meridian enforces the order and who
    decides each checkpoint (concept, script, storyboard, asset plan, build, render, deliver). A person's checkpoint is proposed with
    `meridian_checkpoint` (propose) and settled only with their choice (resolve).

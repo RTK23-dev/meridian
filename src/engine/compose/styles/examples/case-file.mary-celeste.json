@@ -1,0 +1,22 @@
+{ "style": "case_file", "title": "The Mary Celeste",
+  "scenes": [
+    { "kind": "date", "fig": "The voyage", "date": "November 7th", "year": "1872", "prop": "ship", "place": "New York",
+      "caption": "November 7th, 1872. The Mary Celeste sails from New York for Genoa." },
+    { "kind": "number", "fig": "The cargo", "lead": "In her hold:", "figure": "1,701", "prop": "barrel", "count": 9, "tag": "Barrels of alcohol",
+      "caption": "In her hold: 1,701 barrels of alcohol. Ten people aboard, the captain's family among them." },
+    { "kind": "journey", "fig": "The crossing", "vehicle": "ship", "from": "New York", "to": "The Azores", "mood": "storm",
+      "caption": "November 25th: the last entry in her log puts her near the Azores." },
+    { "kind": "object", "fig": "The find", "prop": "boat", "word": "Gone", "tag": "The lifeboat",
+      "caption": "Days later, another ship finds her adrift. No one aboard. Her lifeboat is gone." },
+    { "kind": "board", "fig": "The case",
+      "items": [
+        { "prop": "person", "label": "The captain" },
+        { "prop": "ship", "label": "Mary Celeste" },
+        { "prop": "boat", "label": "Lifeboat" },
+        { "prop": "barrel", "label": "1,701 barrels" },
+        { "prop": "letter", "label": "Last log entry" }
+      ],
+      "figure": "10", "figureTag": "Never found", "stamp": "Unsolved",
+      "caption": "None of the ten were ever found. Why they left her is still unknown." }
+  ],
+  "durationMs": 32000 }
