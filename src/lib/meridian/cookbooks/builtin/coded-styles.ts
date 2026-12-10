@@ -349,7 +349,7 @@ export const caseFileStoryCookbook = codedCookbook({
     },
     {
       role: "visual",
-      text: "A cool grey paper wall (navy-slate at night or in a storm, brightest on the board). Every object is a black-and-white halftone cut-out with a white scissor edge and a soft shadow that slaps down and boils. Figures land as ransom-note letters, dates type in serif under a yellow highlighter, and red felt marker and string are the only accent. A FIG card names each scene; paper fibre and a vignette finish every frame.",
+      text: "A cool grey paper wall (navy-slate at night or in a storm, brightest on the board). Every object is a black-and-white halftone cut-out with a white scissor edge, softly shadowed, that slaps down and boils. Figures land as ransom-note letters, dates type in serif under a yellow highlighter, and red felt marker and string are the only accent. A FIG card names each scene; paper fibre and a vignette finish every frame.",
     },
     { role: "visual", text: "A real person is drawn as a generic figure with a typed tag, never as themself. No real mastheads, logos or photographs." },
   ],
